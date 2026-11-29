@@ -28,7 +28,7 @@
     <Compile Include="ComparingMethods\AnalyticalSolutions.py" />
     <Compile Include="ComparingMethods\CompareMethods.py" />
     <Compile Include="ComparingMethods\MethodRecommendation.py" />
-    <Compile Include="ComparingMethods\PlotBenchmarkCSV.py" />
+    <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
     <Compile Include="ComparingMethods\ReadData.py" />
     <Compile Include="ComparingMethods\RunComparison.py" />
     <Compile Include="DesktopUI\Benchmark.py" />
@@ -63,6 +63,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ComparingMethods\" />
+    <Folder Include="ComparingMethods\plotting\" />
     <Folder Include="ComparingMethods\Results\" />
     <Folder Include="DesktopUI\" />
     <Folder Include="docs\" />
