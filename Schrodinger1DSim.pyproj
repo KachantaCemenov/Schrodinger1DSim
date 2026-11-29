@@ -30,6 +30,7 @@
     <Compile Include="ComparingMethods\MethodRecommendation.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
     <Compile Include="ComparingMethods\plotting\plot_style.py" />
+    <Compile Include="ComparingMethods\plotting\plot_temporal_convergence.py" />
     <Compile Include="ComparingMethods\ReadData.py" />
     <Compile Include="ComparingMethods\RunComparison.py" />
     <Compile Include="DesktopUI\Benchmark.py" />

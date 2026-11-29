@@ -31,9 +31,9 @@ def ReadCSVSettings(path):
         name, separator, value = cell.partition("=")
         if separator:
             if name.strip() == "N":
-                N = value.strip()
+                N = int(value.strip())
             if name.strip() == "dt":
-                dt = value.strip()
+                dt = float(value.strip())
 
     if N < 3 or not math.isfinite(dt) or dt <= 0:
         raise ValueError(f"Invalid N or dt in {path}.")
