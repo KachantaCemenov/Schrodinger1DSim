@@ -29,6 +29,8 @@
     <Compile Include="ComparingMethods\CompareMethods.py" />
     <Compile Include="ComparingMethods\MethodRecommendation.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
+    <Compile Include="ComparingMethods\plotting\benchmark_summary.py" />
+    <Compile Include="ComparingMethods\plotting\plot_spatial_convergence.py" />
     <Compile Include="ComparingMethods\plotting\plot_style.py" />
     <Compile Include="ComparingMethods\plotting\plot_temporal_convergence.py" />
     <Compile Include="ComparingMethods\ReadData.py" />

@@ -1,4 +1,4 @@
-# Schrodinger1DSim
+# Schrodinger1DSim (name subjected to change)
 
 <!-- CTRL + E then CTRL + W to wrap words -->
 This is an introductory document, for more details, refer from [index.md](docs/index.md).

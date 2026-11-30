@@ -26,7 +26,9 @@ def ReadCSVSettings(path):
 
     if not first or first[0].strip() != "Setting:":
         raise ValueError(f"Missing Setting row in {path}.")
-    settings = {}
+
+    N = None
+    dt = None
     for cell in first[1:]:
         name, separator, value = cell.partition("=")
         if separator:
@@ -35,6 +37,8 @@ def ReadCSVSettings(path):
             if name.strip() == "dt":
                 dt = float(value.strip())
 
+    if N is None or dt is None:
+        raise ValueError(f"Setting row in CSV must contain both N and dt: {path}")
     if N < 3 or not math.isfinite(dt) or dt <= 0:
         raise ValueError(f"Invalid N or dt in {path}.")
     return N, dt
