@@ -28,7 +28,7 @@ QUANTITY = "L2 error"
 LOG_Y = True
 
 #1 keeps all rows.
-#10 keeps every tenth row, gap transitions, and the final row.
+#10 keeps every tenth row
 PLOT_EVERY = 1
 
 #Big runs use seconds. Multiply by 1e15 to display femtoseconds.
