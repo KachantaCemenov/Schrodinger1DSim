@@ -2,6 +2,7 @@ from pathlib import Path
 import csv
 import json
 import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -192,3 +193,55 @@ def ReadDataChunks(record, columns, chunk_size = 50_000):
 
     if expected_time is not None and not SameNumber(final_time, expected_time):
         raise ValueError(f"CSV does not reach T_final: {path}")
+
+
+def ReadRuntime(record):
+    csv_path = Path(record["path"])
+    path = csv_path.with_name("runtime_data.txt")
+    text = path.read_text(encoding = "utf-8-sig")
+
+    fields = {}
+
+    for name in ("N", "dt", "T_final", "steps"):
+        matches = re.findall(rf"^{name}\s*=\s*(\S+)\s*$", text, flags = re.MULTILINE)
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {name} field in {path}.")
+        fields[name] = matches[0]
+
+    N = int(fields["N"])
+    dt = float(fields["dt"])
+    T_final = float(fields["T_final"])
+    steps = int(fields["steps"])
+
+    if not math.isfinite(dt) or dt <= 0 or not math.isfinite(T_final) or T_final <= 0:
+        raise ValueError(f"Invalid dt or T_final in {path}.")
+    csv_N, csv_dt = ReadCSVSettings(csv_path)
+    if N != csv_N or N != record["N"]:
+        raise ValueError(f"Runtime N disagrees with the CSV or manifest: {path}")
+    if not SameNumber(dt, csv_dt) or not SameNumber(dt, record["dt"]):
+        raise ValueError(f"Runtime dt disagrees with the CSV or manifest: {path}")
+    expected_time = record["config"].get("T_final")
+    if expected_time is not None and not SameNumber(T_final, expected_time):
+        raise ValueError(f"Runtime T_final disagrees with the manifest: {path}")
+    ratio = T_final / dt
+
+    if not math.isfinite(ratio):
+        raise ValueError(f"Invalid number of time steps in {path}.")
+    tolerance = max(1e-10, 8 * math.ulp(ratio))
+    if steps < 1 or abs(ratio - steps) > tolerance:
+        raise ValueError(f"Runtime steps disagree with T_final / dt: {path}")
+
+    runtimes = {"steps": steps,
+                "T_final": T_final}
+
+    for method in METHODS:
+        matches = re.findall(rf"^{method} runtime:\s*(\S+)\s+seconds\s*$", text, flags = re.MULTILINE)
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {method} runtime in {path}.")
+        value = float(matches[0])
+
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{method} runtime must be finite and positive in {path}. A value rounded to zero cannot give a reliable ratio.")
+
+        runtimes[method] = value
+    return runtimes
