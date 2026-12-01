@@ -30,7 +30,10 @@
     <Compile Include="ComparingMethods\MethodRecommendation.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_summary.py" />
+    <Compile Include="ComparingMethods\plotting\plot_energy_drift.py" />
     <Compile Include="ComparingMethods\plotting\plot_phase_comparison.py" />
+    <Compile Include="ComparingMethods\plotting\plot_runtime_per_step.py" />
+    <Compile Include="ComparingMethods\plotting\plot_runtime_ratio.py" />
     <Compile Include="ComparingMethods\plotting\plot_spatial_convergence.py" />
     <Compile Include="ComparingMethods\plotting\plot_style.py" />
     <Compile Include="ComparingMethods\plotting\plot_temporal_convergence.py" />
