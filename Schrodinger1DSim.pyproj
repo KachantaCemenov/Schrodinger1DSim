@@ -30,6 +30,7 @@
     <Compile Include="ComparingMethods\MethodRecommendation.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_summary.py" />
+    <Compile Include="ComparingMethods\plotting\count_error_wins.py" />
     <Compile Include="ComparingMethods\plotting\plot_energy_drift.py" />
     <Compile Include="ComparingMethods\plotting\plot_error_vs_runtime.py" />
     <Compile Include="ComparingMethods\plotting\plot_phase_comparison.py" />
