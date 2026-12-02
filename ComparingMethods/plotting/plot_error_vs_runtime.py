@@ -18,8 +18,8 @@ INPUTS = [
     r"D:\Work\Save folder testing\3rd Big run"
 ]
 
-PROBLEM = "Gaussian_Harmonic"
-QUANTITY = "Phase-aligned L2 error"
+PROBLEM = "HO_Excited_n2" #"PlaneWave_Free" #"HO_Ground" #"Gaussian_Harmonic" 
+QUANTITY = "L2 error"
 STATISTIC = "maximum" #Either "maximum" or "final".
 
 #None includes every available value. Both can be None.

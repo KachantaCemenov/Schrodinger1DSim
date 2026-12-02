@@ -19,9 +19,9 @@ INPUTS = [
 ]
 
 #Specify your configuration here
-PROBLEM = "Gaussian_Harmonic"
+PROBLEM = "HO_Ground"
 FIXED_N = 32000
-QUANTITY = "Phase-aligned L2 error" #Get this from QUANTITIES below
+QUANTITY = "L2 error" #Get this from QUANTITIES below
 STATISTIC = "maximum" #Either "maximum" or "final"
 
 #Big runs use seconds. Multiply by 1e18 to display attoseconds.

@@ -20,7 +20,7 @@ INPUTS = [
     r"D:\Work\Save folder testing\3rd Big run"
 ]
 
-QUANTITY = "L2 error" #"Phase-aligned L2 error"
+QUANTITY = "Norm drift" #"Energy drift" #"L2 error" #"Phase-aligned L2 error"
 STATISTIC = "maximum" #Either "maximum" or "final".
 
 PROBLEMS = None #None uses all problems, or use ["Gaussian_Harmonic"].

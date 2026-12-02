@@ -21,7 +21,7 @@ INPUTS = [
 ]
 
 #Specify your configuration here.
-PROBLEM = "Gaussian_Harmonic"
+PROBLEM = "HO_Ground"
 FIXED_DT = 2e-19
 QUANTITY = "L2 error"
 STATISTIC = "maximum" #Either "maximum" or "final"
