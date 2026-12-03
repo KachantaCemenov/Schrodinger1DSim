@@ -19,7 +19,7 @@ INPUTS = [
 ]
 
 #Specify your configuration here
-PROBLEM = "HO_Ground"
+PROBLEM = "Gaussian_Harmonic" #"HO_Ground"
 FIXED_N = 32000
 QUANTITY = "L2 error" #Get this from QUANTITIES below
 STATISTIC = "maximum" #Either "maximum" or "final"
