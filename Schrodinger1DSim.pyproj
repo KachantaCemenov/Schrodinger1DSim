@@ -79,6 +79,7 @@
     <Folder Include="DesktopUI\" />
     <Folder Include="docs\" />
     <Folder Include="docs\reports\" />
+    <Folder Include="docs\reports\SolverReport_1\" />
     <Folder Include="docs\solvers\" />
     <Folder Include="Solvers\" />
   </ItemGroup>
@@ -86,7 +87,7 @@
     <Content Include="DesktopUI\TooltipHelpText.py" />
     <Content Include="docs\benchmarking.md" />
     <Content Include="docs\index.md" />
-    <Content Include="docs\reports\SolverPerformanceReport_1.md" />
+    <Content Include="docs\reports\SolverReport_1\SolverPerformanceReport_1.md" />
     <Content Include="docs\solvers\Crank-Nicolson.md" />
     <Content Include="docs\solvers\Split-Step-Fourier.md" />
     <Content Include="README.md" />
