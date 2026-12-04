@@ -70,3 +70,6 @@ These counts use strict numerical comparisons, with zero tolerance range. Thus t
 
 ### 3.2 Temporal and spatial convergence
 
+For a specific problem, the maximum error was plotted against the time step $\Delta t$ and grid size $N$ while keeping other parameters fixed to illustrate the convergence behavior of the two solvers. The maximum error could be any of the quantities described in section 2.2. In this section, the error discussed is the maximum raw $L^2$ error, unless otherwise specified.
+
+#### 3.2.1 Gaussian packet in harmonic potential

@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from benchmark_data import METHODS, SameNumber, FindBenchmarkRecords
-from benchmark_summary import QUANTITIES, SummarizeCombination
+from benchmark_summary import QUANTITIES, SummarizeCombination, CalculateObservedOrder
 from plot_style import COLORS, METHOD_NAMES, LINE_STYLES, MARKERS, SaveFigure
 
 """
@@ -19,7 +19,7 @@ INPUTS = [
 ]
 
 #Specify your configuration here
-PROBLEM = "Gaussian_Harmonic" #"HO_Ground"
+PROBLEM = "HO_Excited_n2" #"PlaneWave_Free" #"HO_Ground" #"Gaussian_Harmonic" 
 FIXED_N = 32000
 QUANTITY = "L2 error" #Get this from QUANTITIES below
 STATISTIC = "maximum" #Either "maximum" or "final"
@@ -28,6 +28,10 @@ STATISTIC = "maximum" #Either "maximum" or "final"
 DT_SCALE = 1e18
 DT_LABEL = "Time step dt (as)"
 
+#Reference line in the upper graph
+SHOW_SECOND_ORDER = True
+REFERENCE_METHOD = "SSF"
+REFERENCE_FACTOR = 0.5
 
 
 def Main():
@@ -36,6 +40,12 @@ def Main():
 
     if not np.isfinite(DT_SCALE) or DT_SCALE <= 0:
         raise ValueError("DT_SCALE must be finite and positive.")
+    
+    if SHOW_SECOND_ORDER:
+        if REFERENCE_METHOD not in METHODS:
+            raise ValueError("REFERENCE_METHOD must be CN or SSF.")
+        if not np.isfinite(REFERENCE_FACTOR) or REFERENCE_FACTOR <= 0:
+            raise ValueError("REFERENCE_FACTOR must be finite and positive.")
 
     records = FindBenchmarkRecords(INPUTS)
 
@@ -78,8 +88,15 @@ def Main():
     if data.duplicated(["run_path", "method", "dt"]).any():
         raise ValueError("Repeated dt within one run. Keep standalone repeats in separate runs.")
 
-    figure, ax = plt.subplots(figsize = (8, 5))
+    plot_scale = DT_SCALE
+
+    data["order_start"] = np.nan
+    data["order_midpoint"] = np.nan
+    data["observed_order"] = np.nan
+
+    figure, (ax, order_ax) = plt.subplots(2, 1, figsize = (8, 7), sharex = True, gridspec_kw = {"height_ratios": [3, 1.5]})
     plotted = False
+    reference = None
 
     for index, (_, run_data) in enumerate(data.groupby("run_path", sort = False)):
         run_name = run_data["run"].iloc[0]
@@ -87,8 +104,11 @@ def Main():
         for method in METHODS:
             curve = run_data[run_data["method"] == method].sort_values("dt")
 
-            x = curve["dt"].to_numpy() * DT_SCALE
-            y = curve[STATISTIC].to_numpy()
+            values = curve["dt"].to_numpy(dtype = float)
+            spacing = values
+
+            x = values * plot_scale
+            y = curve[STATISTIC].to_numpy(dtype = float)
 
             valid = np.isfinite(y) & (y > 0)
 
@@ -109,6 +129,48 @@ def Main():
             )
 
             plotted = True
+            
+            #Dealing with convergence calculations
+            midpoints, orders = CalculateObservedOrder(values, y, spacing)
+
+            order_ax.plot(midpoints * plot_scale, orders,
+                color = COLORS[method],
+                linestyle = LINE_STYLES[index % len(LINE_STYLES)],
+                marker = MARKERS[index % len(MARKERS)]
+            )
+
+            #Each saved order belongs to the interval ending at this row.
+            data.loc[curve.index[1:], "order_start"] = values[:-1]
+            data.loc[curve.index[1:], "order_midpoint"] = midpoints
+            data.loc[curve.index[1:], "observed_order"] = orders
+
+            if (SHOW_SECOND_ORDER and reference is None and method == REFERENCE_METHOD and valid.sum() >= 2):
+
+                anchor = np.flatnonzero(valid)[0]
+                anchor_error = float(y[anchor]) * REFERENCE_FACTOR
+
+                #Both plots use error proportional to spacing squared.
+                guide = anchor_error * (spacing / spacing[anchor]) ** 2
+
+                ax.plot(
+                    x,
+                    guide,
+                    color = "black",
+                    linestyle = "--",
+                    linewidth = 1.5,
+                    label = "Second-order reference"
+                )
+
+                reference = {
+                    "run": run_name,
+                    "run_path": str(run_data["run_path"].iloc[0]),
+                    "method": method,
+                    "anchor_coordinate": float(values[anchor]),
+                    "anchor_spacing": float(spacing[anchor]),
+                    "anchor_error": anchor_error,
+                    "factor": REFERENCE_FACTOR,
+                    "spacing_power": 2
+                }
 
     if not plotted:
         plt.close(figure)
@@ -117,7 +179,7 @@ def Main():
     ax.set_xscale("log")
     ax.set_yscale("log")
 
-    ax.set_xlabel(DT_LABEL)
+    order_ax.set_xlabel(DT_LABEL)
 
     ylabel = f"{STATISTIC.capitalize()} {QUANTITY.lower()}"
     if QUANTITY == "Global phase error":
@@ -127,6 +189,18 @@ def Main():
     ax.set_title(f"{PROBLEM} — N = {FIXED_N}")
     ax.grid(True, which = "both", alpha = 0.25)
     ax.legend(fontsize = 8)
+    
+    order_ax.set_ylabel("Local observed order p")
+    order_ax.set_yscale("linear")
+    order_ax.axhline(2, color = "black", linestyle = "--", linewidth = 1.2, label = "Second order: p = 2")
+    order_ax.axhline(0, color = "gray", linestyle = ":", linewidth = 0.8)
+    order_ax.grid(True, which = "both", alpha = 0.25)
+    order_ax.legend(fontsize = 8)
+
+    if not np.isfinite(data["observed_order"]).any():
+        order_ax.text(0.5, 0.5, "No valid neighboring pairs", transform = order_ax.transAxes, ha = "center")
+    if SHOW_SECOND_ORDER and reference is None:
+        print(f"No reference line: {REFERENCE_METHOD} needs two positive values.")
 
     settings = {
         "inputs": [str(item) for item in INPUTS],
@@ -136,7 +210,11 @@ def Main():
         "statistic": STATISTIC,
         "dt_scale": DT_SCALE,
         "dt_label": DT_LABEL,
-        "configurations": [json.loads(value) for value in sorted(configurations)]
+        "configurations": [json.loads(value) for value in sorted(configurations)],
+        "order_coordinate": "dt (seconds)",
+        "order_spacing": "dt",
+        "order_definition": "log(error_end/error_start) / log(spacing_end/spacing_start)",
+        "second_order_reference": reference,
     }
 
     SaveFigure(figure, data, settings, "temporal_convergence")

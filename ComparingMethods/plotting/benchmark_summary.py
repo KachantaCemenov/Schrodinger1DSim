@@ -88,6 +88,33 @@ def ReadTimeSeries(record, quantity, plot_every = 1):
 
     return data.reset_index(drop = True)
 
+#For calculating convergence in the convergence plot scripts
+def CalculateObservedOrder(x, error, spacing):
+    #spacing is dt, dx, or a constant multiple of dx
+    x = np.asarray(x, dtype = float)
+    error = np.asarray(error, dtype = float)
+    spacing = np.asarray(spacing, dtype = float)
+
+    if x.ndim != 1 or error.shape != x.shape or spacing.shape != x.shape:
+        raise ValueError("x, error, and spacing must be matching 1D arrays.")
+    if not np.all(np.isfinite(x) & (x > 0)) or not np.all(np.isfinite(spacing) & (spacing > 0)):
+        raise ValueError("Coordinates and spacings must be finite and positive.")
+    if np.any(np.diff(x) <= 0):
+        raise ValueError("Coordinates must be sorted and distinct.")
+
+    #midpoints 
+    midpoints = np.sqrt(x[:-1]) * np.sqrt(x[1:])
+    orders = np.full(len(midpoints), np.nan)
+
+    valid = np.isfinite(error) & (error > 0)
+    difference = np.diff(np.log(spacing))
+    pairs = valid[:-1] & valid[1:] & (difference != 0)
+    with np.errstate(over = "ignore", divide = "ignore", invalid = "ignore"):
+        orders[pairs] = (np.log(error[1:][pairs]) - np.log(error[:-1][pairs])) / difference[pairs]
+
+    orders[~np.isfinite(orders)] = np.nan
+    return midpoints, orders
+
 
 def SummarizeCombination(record, quantity):
     suffix = QUANTITIES[quantity]
