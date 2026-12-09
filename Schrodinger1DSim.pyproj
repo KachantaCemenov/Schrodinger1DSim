@@ -80,6 +80,7 @@
     <Folder Include="docs\" />
     <Folder Include="docs\reports\" />
     <Folder Include="docs\reports\SolverReport_1\" />
+    <Folder Include="docs\reports\SolverReport_1\Figures\" />
     <Folder Include="docs\solvers\" />
     <Folder Include="Solvers\" />
   </ItemGroup>

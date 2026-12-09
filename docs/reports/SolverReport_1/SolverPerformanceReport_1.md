@@ -30,6 +30,7 @@ Both runs used the same configuration, whose details are in the table below:
 | Boundary condition | Periodic | Periodic |
 | Mass, $m$ | $9.1093837139\times10^{-31}$ kg | Same |
 | Reduced Planck constant, $\hbar$ | $1.0545718176461565\times10^{-34}$ J·s | Same |
+<p align="center"><em>Table 1. Run configurations.</em></p>
 
 And the problems used in bothruns are summarized in the table below:
 
@@ -39,6 +40,7 @@ And the problems used in bothruns are summarized in the table below:
 | `HO_Ground` | Harmonic-oscillator eigenstate: $n=0$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},\,10^{-8}]$ m |
 | `HO_Excited_n2` | Harmonic-oscillator eigenstate: $n=2$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},\,10^{-8}]$ m |
 | `PlaneWave_Free` | Plane wave: $n=4$ | Free particle | $[-10^{-8},\,10^{-8}]$ m |
+<p align="center"><em>Table 2. Benchmark problems.</em></p>
 
 ### 2.2 The compared quantities
 
@@ -65,11 +67,36 @@ After phase alignment, SSF produced the smaller maximum error in 466 configurati
 | `HO_Excited_n2` | 0 | 140 | 34 | 106 |
 | `PlaneWave_Free` | 0 | 140 | 18 | 122 |
 | **Total** | **30** | **530** | **94** | **466** |
+<p align="center"><em>Table 3. Overall comparison of wavefunction errors.</em></p>
 
 These counts use strict numerical comparisons, with zero tolerance range. Thus the counts may have been subjected to numerical round-offs that make two equal values appear uneuqal.
 
 ### 3.2 Temporal and spatial convergence
 
-For a specific problem, the maximum error was plotted against the time step $\Delta t$ and grid size $N$ while keeping other parameters fixed to illustrate the convergence behavior of the two solvers. The maximum error could be any of the quantities described in section 2.2. In this section, the error discussed is the maximum raw $L^2$ error, unless otherwise specified.
+For each specific problem, the maximum error was plotted against the time step $\Delta t$ or grid size $N$ while keeping other parameters fixed to illustrate the convergence behavior of the two solvers. The maximum error could be any of the quantities described in section 2.2. In this section, the error discussed is the maximum raw $L^2$ error.
+
+In each problem, I will focus on showing and discussing the configuration with biggest $N$ or smallest $\Delta t$. Based on my preliminary observations, the convergence behavior is best illustrated with large grid size or small time step. I cannot guarantee that observation consistently yet. I will work on making the plots for every configuration and include them in the appensix of this report at a later date.
+
+Each plot below will have two sections: The upper section plots the convergence of the maximum $L^2$ error of CN and SSF in a certain configuration. The lower section plots the slope between adjacent points in the upper section and a reference line representing the a slope of 2, which is the expected convergence rate for both solvers.
+
+Both runs are used to generate the plots. However, the error values of both solvers in both runs are virtually in perfect agreement. Therefore there will be no need to differentiate the two runs in the discussion below.
 
 #### 3.2.1 Gaussian packet in harmonic potential
+In this configuration, the maximum error of CN was higher than that of SSF for all time steps. 
+
+When $N$ was fixed at 32000, SSF showed a perfect second-order convergence rate through the whole array of $\Delta t$ values. Meanwhile, CN stayed at small slope for the first five $\Delta t$ values, then started approaching a slope of 2 at the sixth $\Delta t$ value, $3e-18 (s)$. CN displayed near second-order convergence during the range $3e-18(s), 1e-18(s), 8e-19(s)$ and, $4e-19(s)$ - which are the sixth, seventh, eighth, and ninth $\Delta t$ values. Between the ninth and tenth $\Delta t$ values, CN's slope dropped to about 1.5. 
+
+This CN behavior may suggest a temporal convergence floor similar to HO ground state problem (to be discussed) or a general diversion from second-order convergence expection. Further tests with smaller $\Delta t$ are needed to confirm this
+
+
+![G_H_TempCon_32000](figures/G_H_TempCon_32000.png)
+<p align="center"><em>Figure 1. Temporal convergence of maximum $L^2$ error for the Gaussian packet in harmonic potential.</em></p>
+
+When $\Delta t$ was fixed at $2e-19 (s)$, SSF displayed spectral accuracy with the maximum $L^2$ error line being a straight line with slope of 0 on the log-log plot. Its error drops faster than the power increment of $N$.
+
+Meanwhile, CN displayed a near second-order convergence rate between $N = 1000$ and $N = 16000$ (the second and fifth $N$ values), before falling off the expected convergence rate. Further tests with larger $N$ may be needed to observe its bahvior past $N = 32000$.
+
+![G_H_SpaCon_2e-19](figures/G_H_SpaCon_2e-19.png)
+<p align="center"><em>Figure 2. Spatial convergence of maximum $L^2$ error for the Gaussian packet in harmonic potential.</em></p>
+
+#### 3.2.2 Harmonic oscillator ground state
