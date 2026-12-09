@@ -69,34 +69,83 @@ After phase alignment, SSF produced the smaller maximum error in 466 configurati
 | **Total** | **30** | **530** | **94** | **466** |
 <p align="center"><em>Table 3. Overall comparison of wavefunction errors.</em></p>
 
-These counts use strict numerical comparisons, with zero tolerance range. Thus the counts may have been subjected to numerical round-offs that make two equal values appear uneuqal.
+These counts use strict numerical comparisons, with zero tolerance range. Thus the counts may have been subjected to numerical round-offs that make two equal values appear unequal.
 
-### 3.2 Temporal and spatial convergence
+### 3.2 Temporal and spatial convergence 
 
 For each specific problem, the maximum error was plotted against the time step $\Delta t$ or grid size $N$ while keeping other parameters fixed to illustrate the convergence behavior of the two solvers. The maximum error could be any of the quantities described in section 2.2. In this section, the error discussed is the maximum raw $L^2$ error.
 
-In each problem, I will focus on showing and discussing the configuration with biggest $N$ or smallest $\Delta t$. Based on my preliminary observations, the convergence behavior is best illustrated with large grid size or small time step. I cannot guarantee that observation consistently yet. I will work on making the plots for every configuration and include them in the appensix of this report at a later date.
+In each problem, I will focus on showing and discussing the configuration with biggest $N$ or smallest $\Delta t$. Based on my preliminary observations, the convergence behavior is best illustrated with large grid size or small time step. I cannot guarantee that observation consistently yet. I will work on making the plots for every configuration and include them in the appendix of this report at a later date.
 
 Each plot below will have two sections: The upper section plots the convergence of the maximum $L^2$ error of CN and SSF in a certain configuration. The lower section plots the slope between adjacent points in the upper section and a reference line representing the a slope of 2, which is the expected convergence rate for both solvers.
 
-Both runs are used to generate the plots. However, the error values of both solvers in both runs are virtually in perfect agreement. Therefore there will be no need to differentiate the two runs in the discussion below.
+Both runs are used to generate the plots. However, the error values of both solvers in both runs are virtually in perfect agreement. The error lines from both runs overlap completely in the graphs I shall show below. Therefore there will be no need to differentiate the two runs in the discussion.
 
 #### 3.2.1 Gaussian packet in harmonic potential
+
 In this configuration, the maximum error of CN was higher than that of SSF for all time steps. 
 
-When $N$ was fixed at 32000, SSF showed a perfect second-order convergence rate through the whole array of $\Delta t$ values. Meanwhile, CN stayed at small slope for the first five $\Delta t$ values, then started approaching a slope of 2 at the sixth $\Delta t$ value, $3e-18 (s)$. CN displayed near second-order convergence during the range $3e-18(s), 1e-18(s), 8e-19(s)$ and, $4e-19(s)$ - which are the sixth, seventh, eighth, and ninth $\Delta t$ values. Between the ninth and tenth $\Delta t$ values, CN's slope dropped to about 1.5. 
+When $N$ was fixed at 32000, SSF showed a perfect second-order convergence rate through the whole array of $\Delta t$ values. Meanwhile, CN stayed at small slope for the first five $\Delta t$ values, then started approaching a slope of 2 at the sixth $\Delta t$ value, $3e-18 (s)$. CN displayed near second-order convergence during the range $3e-18(s), 1e-18(s), 8e-19(s)$ and, $4e-19(s)$ - which are the sixth to ninth $\Delta t$ values. Between the ninth and tenth $\Delta t$ values, CN's slope dropped to about 1.5. 
 
 This CN behavior may suggest a temporal convergence floor similar to HO ground state problem (to be discussed) or a general diversion from second-order convergence expection. Further tests with smaller $\Delta t$ are needed to confirm this
 
 
 ![G_H_TempCon_32000](figures/G_H_TempCon_32000.png)
-<p align="center"><em>Figure 1. Temporal convergence of maximum $L^2$ error for the Gaussian packet in harmonic potential.</em></p>
+<!--These centered captions are in HTML, look up their syntax for the math -->
+<p align="center"><em>Figure 1. Temporal convergence of maximum L<sup>2</sup> error for the Gaussian packet in harmonic potential.</em></p>
 
 When $\Delta t$ was fixed at $2e-19 (s)$, SSF displayed spectral accuracy with the maximum $L^2$ error line being a straight line with slope of 0 on the log-log plot. Its error drops faster than the power increment of $N$.
 
 Meanwhile, CN displayed a near second-order convergence rate between $N = 1000$ and $N = 16000$ (the second and fifth $N$ values), before falling off the expected convergence rate. Further tests with larger $N$ may be needed to observe its bahvior past $N = 32000$.
 
 ![G_H_SpaCon_2e-19](figures/G_H_SpaCon_2e-19.png)
-<p align="center"><em>Figure 2. Spatial convergence of maximum $L^2$ error for the Gaussian packet in harmonic potential.</em></p>
+<p align="center"><em>Figure 2. Spatial convergence of maximum L<sup>2</sup> error for the Gaussian packet in harmonic potential.</em></p>
 
 #### 3.2.2 Harmonic oscillator ground state
+
+In this problem, when $N$ was fixed at 32000, SSF also displayed a  perfect second-order convergence rate through the whole array of $\Delta t$ values. CN, interestingly, displayed agreement with the second-order slope for the first two $\Delta t$ values ($8e-17 (s)$ and $4e-17 (s)$) before gradually dropping to a slope of 0 at the last two $\Delta t$ values. This behavior suggest a temporal convergence floor for CN in this problem, meaning that the maximum error of CN will not decrease further with smaller $\Delta t$ values.
+
+![HO_G_TempCon_32000](figures/HO_G_TempCon_32000.png)
+<p align="center"><em>Figure 3. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator ground state.</em></p>
+
+When $\Delta t$ was fixed at $2e-19 (s)$, SSF once again displayed spectral accuracy with its straight line. On the other hand, CN displayed a perfect agreement with the second-order slope for every $N$ values. This behavior may continue to larger $N$ values, depended on future tests.
+
+![HO_G_SpaCon_2e-19](figures/HO_G_SpaCon_2e-19.png)
+<p align="center"><em>Figure 4. Spatial convergence of maximum L<sup>2</sup> error for the harmonic oscillator ground state.</em></p>
+
+#### 3.2.3 Harmonic oscillator excited state, n = 2
+
+SSF convergence behavior in this problem is identical to its behavior in the harmonic oscillator ground state.
+
+Meanwhile, temporally CN displayed a near second-order convergence rate between the first and sixth $\Delta t$ values ($8e-17 (s)$ and $3e-18 (s)$), before dropping to what seems to be a temporal convergence floor, but the slope of 0 was not reached. Although there are only two states of the harmonic oscillator problem, CN stayed near second-order convergence for longer in this excited state than in the ground state. Further tests with smaller $\Delta t$ will confirm whether or not there is a temporal convergence floor, and tests with different excited states may suggest some behavioral pattern of CN in this problem.
+
+![HO_N2_TempCon_32000](figures/HO_N2_TempCon_32000.png)
+<p align="center"><em>Figure 5. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator excited state, n = 2.</em></p>
+
+Temporally, CN displayed perfect agreement with the second-order slope before diverging from it at the last $N$ value. While SSF stayed on a straight line similar to that in the ground state. Tests with larger $N$ will be needed to see if CN actually diverges from the second-order slope.
+
+![HO_N2_SpaCon_2e-19](figures/HO_N2_SpaCon_2e-19.png)
+<p align="center"><em>Figure 6. Spatial convergence of maximum L<sup>2</sup> error for the harmonic oscillator excited state, n = 2.</em></p>
+
+#### 3.2.4 Plane wave in free space
+
+This problem is different from the previous three in that it is a free particle problem. Since the problems have periodic boundary, the wavefunction of this problem is expected to be a straightline on the probability density plot. The Simulation tab of my program can be used to demonstrate it. 
+
+Since there was no potential in this problem, SSF was expected to be completely superior to CN in terms of accuracy. That is because there would be no error when splitting the kinetic and potential operators in SSF. See [my SSF documentation](../../solvers/Split-Step-Fourier.md) for more details.
+
+In the subsequent plots, notice that SSF's errors are orders of magnitude smaller than its errors in the previous three problems.
+
+Temporally, SSF displayed spectral accuracy until the last two $\Delta t$ values ($4e-19(s)$ and $2e-19(s)$), where its $L^2$ error started to increase - but stayed relatively low. Meanwhile CN displayed near second-order convergence for only the first two $\Delta t$ values ($8e-17(s)$ and $4e-17(s)$) before gradually approaching a temporal convergence floor similar to that in the harmonic oscillator problems.
+
+![PW_F_TempCon_32000](figures/PW_F_TempCon_32000.png)
+<p align="center"><em>Figure 7. Temporal convergence of maximum L<sup>2</sup> error for the plane wave in free space.</em></p>
+
+Spatially, SSF displayed near-spectral accuracy for the first four $N$ values ($500, 1000, 2000, 4000$) before its error started increasing, but stayed relatively low. Longer tests in this configuration will be needed to reach a better conclusion on SSF's behavior in this problem. So far, it seems as if SSF is affected by an accumulation of error in this problem. 
+
+On the other hand, while CN's error was significantly larger than SSF's, it displated a perfect agreement with the second-order slope for all $N$ values.
+
+![PW_F_SpaCon_2e-19](figures/PW_F_SpaCon_2e-19.png)
+<p align="center"><em>Figure 8. Spatial convergence of maximum L<sup>2</sup> error for the plane wave in free space.</em></p>
+
+### 3.3 Norm drift and energy drift
+
