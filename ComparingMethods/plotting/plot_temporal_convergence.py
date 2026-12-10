@@ -21,7 +21,7 @@ INPUTS = [
 #Specify your configuration here
 PROBLEM =  "HO_Ground" #"HO_Excited_n2" #"PlaneWave_Free" #"HO_Ground" #"Gaussian_Harmonic" 
 FIXED_N = 32000
-QUANTITY = "Phase-aligned L2 error" #"L2 error" #Get this from QUANTITIES in benchmark_summary.py
+QUANTITY = "Norm drift" #"Phase-aligned L2 error" #"L2 error" #Get this from QUANTITIES in benchmark_summary.py
 STATISTIC = "maximum" #Either "maximum" or "final"
 
 #Big runs use seconds. Multiply by 1e18 to display attoseconds.

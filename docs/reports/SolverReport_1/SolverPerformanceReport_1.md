@@ -1,5 +1,5 @@
 # First report on the performance of solvers
-Date: 11/30/2026
+Date: 12/09/2026
 
 ## Abstract
 This report compares the Crank–Nicolson (CN) and Split-Step Fourier (SSF) solvers using results from the two benchmark run performed with Schrodinger1DSim (name subjected to change) v1.0.1.
@@ -69,7 +69,7 @@ After phase alignment, SSF produced the smaller maximum error in 466 configurati
 | **Total** | **30** | **530** | **94** | **466** |
 <p align="center"><em>Table 3. Overall comparison of wavefunction errors.</em></p>
 
-These counts use strict numerical comparisons, with zero tolerance range. Thus the counts may have been subjected to numerical round-offs that make two equal values appear unequal.
+These counts use strict numerical comparisons, with zero tolerance range. Thus the counts may have been subjected to numerical round-offs that make two virtually equal values appear unequal.
 
 ### 3.2 Temporal and spatial convergence 
 
@@ -103,7 +103,7 @@ Meanwhile, CN displayed a near second-order convergence rate between $N = 1000$ 
 
 #### 3.2.2 Harmonic oscillator ground state
 
-In this problem, when $N$ was fixed at 32000, SSF also displayed a  perfect second-order convergence rate through the whole array of $\Delta t$ values. CN, interestingly, displayed agreement with the second-order slope for the first two $\Delta t$ values ($8e-17 (s)$ and $4e-17 (s)$) before gradually dropping to a slope of 0 at the last two $\Delta t$ values. This behavior suggest a temporal convergence floor for CN in this problem, meaning that the maximum error of CN will not decrease further with smaller $\Delta t$ values.
+In this problem, when $N$ was fixed at 32000, SSF also displayed a  perfect second-order convergence rate through the whole array of $\Delta t$ values. CN, interestingly, displayed agreement with the second-order slope for the first two $\Delta t$ values ($8e-17 (s)$ and $4e-17 (s)$) before gradually dropping to a slope of 0 at the last $\Delta t$ value. This behavior suggest a temporal convergence floor for CN in this problem, meaning that the maximum error of CN will not decrease further with smaller $\Delta t$ values.
 
 ![HO_G_TempCon_32000](Figures/HO_G_TempCon_32000.png)
 <p align="center"><em>Figure 3. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator ground state.</em></p>
@@ -142,10 +142,108 @@ Temporally, SSF displayed spectral accuracy until the last two $\Delta t$ values
 
 Spatially, SSF displayed near-spectral accuracy for the first four $N$ values ($500, 1000, 2000, 4000$) before its error started increasing, but stayed relatively low. Longer tests in this configuration will be needed to reach a better conclusion on SSF's behavior in this problem. So far, it seems as if SSF is affected by an accumulation of error in this problem. 
 
-On the other hand, while CN's error was significantly larger than SSF's, it displated a perfect agreement with the second-order slope for all $N$ values.
+On the other hand, while CN's error was significantly larger than SSF's, it displayed a perfect agreement with the second-order slope for all $N$ values.
 
 ![PW_F_SpaCon_2e-19](Figures/PW_F_SpaCon_2e-19.png)
 <p align="center"><em>Figure 8. Spatial convergence of maximum L<sup>2</sup> error for the plane wave in free space.</em></p>
 
 ### 3.3 Norm drift and energy drift
 
+To observe how each solver performed regarding norm and energy drift, I counted the number of time a solver achieved a smaller maximum norm (or energy) drift compared to the other solver on the same problem. The comparison was done without implementing a tolerance range, so numerical round-offs in my program may have made two virtually equal number different from each other. I did not know what the tolerance range ought to be, which is why for this first report I am using absolute comparison. In the future I may add an appendix addressing this problem.
+
+For deviation from initial norm, across all problems and configurations in both runs, CN performed better than SSF except on the plane wave problem.
+
+| Run | Problem | Comparisons | CN smaller | SSF smaller | Tie | 
+|---|---|---:|---:|---:|---:|
+| Both runs | **Total** | **560** | **332** | **228** | **0** |
+| Both runs | Gaussian_Harmonic | 140 | 102 | 38 | 0 | 
+| Both runs | HO_Excited_n2 | 140 | 111 | 29 | 0 | 
+| Both runs | HO_Ground | 140 | 101 | 39 | 0 | 
+| Both runs | PlaneWave_Free | 140 | 18 | 122 | 0 | 
+| 2nd Big run | **Total** | **280** | **166** | **114** | **0** | 
+| 2nd Big run | Gaussian_Harmonic | 70 | 51 | 19 | 0 |
+| 2nd Big run | HO_Excited_n2 | 70 | 56 | 14 | 0 | 
+| 2nd Big run | HO_Ground | 70 | 50 | 20 | 0 | 
+| 2nd Big run | PlaneWave_Free | 70 | 9 | 61 | 0 | 
+| 3rd Big run | **Total** | **280** | **166** | **114** | **0** | 
+| 3rd Big run | Gaussian_Harmonic | 70 | 51 | 19 | 0 |
+| 3rd Big run | HO_Excited_n2 | 70 | 55 | 15 | 0 | 
+| 3rd Big run | HO_Ground | 70 | 51 | 19 | 0 | 
+| 3rd Big run | PlaneWave_Free | 70 | 9 | 61 | 0 | 
+<p align="center"><em>Table 4. Counting the times a solver achieved the smaller maximum norm drift in each problem.</em></p>
+
+Almost similar behavior was seen in the two solvers' performance on preserving the initial energy. CN has more configurations where it achieved smaller energy drift compared to SSF, and seems to be better at that in all problems except plane wave in free potential.
+
+| Run | Problem | Comparisons | CN smaller | SSF smaller | Tie | 
+|---|---|---:|---:|---:|---:|
+| Both runs | **Total** | **560** | **322** | **238** | **0** |
+| Both runs | Gaussian_Harmonic | 140 | 140 | 0 | 0 | 
+| Both runs | HO_Excited_n2 | 140 | 95 | 45 | 0 | 
+| Both runs | HO_Ground | 140 | 87 | 53 | 0 | 
+| Both runs | PlaneWave_Free | 140 | 0 | 140 | 0 |
+| 2nd Big run | **Total** | **280** | **162** | **118** | **0** |
+| 2nd Big run | Gaussian_Harmonic | 70 | 70 | 0 | 0 | 
+| 2nd Big run | HO_Excited_n2 | 70 | 48 | 22 | 0 | 
+| 2nd Big run | HO_Ground | 70 | 44 | 26 | 0 |
+| 2nd Big run | PlaneWave_Free | 70 | 0 | 70 | 0 | 
+| 3rd Big run | **Total** | **280** | **160** | **120** | **0** | 
+| 3rd Big run | Gaussian_Harmonic | 70 | 70 | 0 | 0 | 
+| 3rd Big run | HO_Excited_n2 | 70 | 47 | 23 | 0 | 
+| 3rd Big run | HO_Ground | 70 | 43 | 27 | 0 | 
+| 3rd Big run | PlaneWave_Free | 70 | 0 | 70 | 0 | 
+<p align="center"><em>Table 5. Counting the times a solver achieved the smaller maximum energy drift in each problem.</em></p>
+
+With the current four benchmark problems (with two being variants of same problem), it seems that CN preserves norm and energy better than SSF in all problems except plane wave in free potential. However, I would like to observe their behaviors in more problems - including problems with barriers or the infinite well - before I would endorse a conclusion on the performance here.
+
+The relationship between norm or energy drift and the change of $\Delta t$ or $N$ is something I have not, at the time of writing this, investigated yet. More work on graphing their relationship across different problems at different fixed $\Delta t$ or $N$ is needed.
+
+### 3.4 Runtime
+
+In my current implementation, the run time is the time counted for a solver to propagate the wavefunction through all time steps. It does not include the time taken to initialize the solver, calculate diagnostics and write files. Each runtime is only a single pass through the problem, so it is not statistically rigorous. The runtime data presented here is also specific to my machine.
+<!-- Get an appendix on lap info -->
+
+| Run | Problem | Comparisons | CN smaller | SSF smaller | Tie |
+|---|---|---:|---:|---:|---:|
+| Both runs | **Total** | **560** | **31** | **529** | **0** |
+| Both runs | Gaussian_Harmonic | 140 | 11 | 129 | 0 |
+| Both runs | HO_Excited_n2 | 140 | 5 | 135 | 0 |
+| Both runs | HO_Ground | 140 | 7 | 133 | 0 |
+| Both runs | PlaneWave_Free | 140 | 8 | 132 | 0 |
+| 2nd Big run | **Total** | **280** | **14** | **266** | **0** |
+| 2nd Big run | Gaussian_Harmonic | 70 | 5 | 65 | 0 |
+| 2nd Big run | HO_Excited_n2 | 70 | 3 | 67 | 0 |
+| 2nd Big run | HO_Ground | 70 | 4 | 66 | 0 |
+| 2nd Big run | PlaneWave_Free | 70 | 2 | 68 | 0 |
+| 3rd Big run | **Total** | **280** | **17** | **263** | **0** |
+| 3rd Big run | Gaussian_Harmonic | 70 | 6 | 64 | 0 |
+| 3rd Big run | HO_Excited_n2 | 70 | 2 | 68 | 0 |
+| 3rd Big run | HO_Ground | 70 | 3 | 67 | 0 |
+| 3rd Big run | PlaneWave_Free | 70 | 6 | 64 | 0 |
+
+<p align="center"><em>Table 6. Counting the times a solver achieved the smaller propagation runtime in each problem.</em></p>
+
+These counts use strict comparisons of the recorded runtimes, without implementing any tolerance range. 
+
+SSF appears dominating in the runtime comparison, being the faster solver in 529 of 560 (about 94.4%) of configurations.
+
+Below are graphs of run time plotted against maximum $L^2$ error in each problem accross both runs. In each graph, the black lines (using circles for the 2nd run and squares for the 3rd run) draw the Pareto frontier of the data points. 
+
+Data points on a Pareto front represent optimal, non-dominating solutions. This means no other data points achieve lower error without taking more runtime, or less runtime without taking more error.
+
+![G_H_RTL2](Figures/G_H_RTL2.png)
+<p align="center"><em>Figure 9. Maximum L<sup>2</sup> error against propagation runtime for the Gaussian in harmonic potential.</em></p>
+
+![HO_G_RTL2](Figures/HO_G_RTL2.png)
+<p align="center"><em>Figure 10. Maximum L<sup>2</sup> error against propagation runtime for the harmonic oscillator ground state.</em></p>
+
+![HO_N2_RTL2](Figures/HO_N2_RTL2.png)]
+<p align="center"><em>Figure 11. Maximum L<sup>2</sup> error against propagation runtime for the harmonic oscillator excited state (n=2).</em></p>
+
+![PW_F_RTL2](Figures/PW_F_RTL2.png)
+<p align="center"><em>Figure 12. Maximum L<sup>2</sup> error against propagation runtime for plane wave in free space.</em></p>
+
+It seems clear that aside from the plane wave problem, SSF is the dominating solver when optimizing runtime and $L^2$ error. Interestingly, the Pareto front in other three problems all reached a disminishing return threshold at about 15 second runtime - after that point longer calculation does not relate to lower accuracy. 
+
+In the plane wave problem, the accumulation of error seems to make SSF having increasing %L^2% error the longer the propagation time. Meanwhile CN seems to have less error the longer the propagation time. A longer problem might reveal if CN ever become more accurate than SSF in this problem.
+
+## 4. Discussion and future work

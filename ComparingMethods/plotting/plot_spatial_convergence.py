@@ -21,9 +21,9 @@ INPUTS = [
 ]
 
 #Specify your configuration here.
-PROBLEM = "PlaneWave_Free"  #"HO_Ground" #"HO_Excited_n2" #"PlaneWave_Free" #"Gaussian_Harmonic" 
+PROBLEM = "Gaussian_Harmonic"  #"HO_Ground" #"HO_Excited_n2" #"PlaneWave_Free" #"Gaussian_Harmonic" 
 FIXED_DT = 2e-19
-QUANTITY = "L2 error"
+QUANTITY = "Norm drift" #"L2 error"
 STATISTIC = "maximum" #Either "maximum" or "final"
 
 #Reference line in the upper graph
