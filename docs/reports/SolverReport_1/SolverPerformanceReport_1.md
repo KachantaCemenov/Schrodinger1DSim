@@ -5,7 +5,7 @@ Date: 12/09/2026
 This report compares the Crank–Nicolson (CN) and Split-Step Fourier (SSF) solvers using results from the two benchmark run performed with Schrodinger1DSim (name subjected to change) v1.0.1.
 Both runs use identical run configuration. There are four benchmark problems with two being variants of same problem; all tested across same list of N and dt values.
 
-Across the tested cases, SSF was faster in most comparisons and often had a smaller $L^2$ error both raw and phase-aligned. Crank-Nicolson performed more accurately in some scenarios and seemed to be more affected by an accumulating phase error. The behaviors of the two solvers appeared problem-dependent, with Crank-Nicolson having slightly better conservation of norm and energy.
+Across the tested cases, SSF was faster in most comparisons and often had a smaller $L^2$ error both raw and phase-aligned. Crank-Nicolson performed more accurately in some scenarios and seemed to be more affected by an accumulating phase error. The behaviors of the two solvers appeared problem-dependent, with Crank-Nicolson having better conservation of norm and energy.
 
 ## 1. Introduction
 
@@ -48,9 +48,11 @@ The comparisons use the maximum recorded value for a problem from its initial st
 
 The raw $L^2$ error measures the difference between the numerical wavefunction returned by the implemented solver and analytical solution to that wavefunction. The phase-aligned $L^2$ error measures that difference after removing the phase difference between them. Comparing these two quantities helps illustrate the role of phase errors in the propagation.
 
-Norm and energy are conservation properties of the wavefunction. Norm drift and energy drift are then the deviation from the initial norm and energy respectively. CN uses its finite-difference Hamiltonian to calculate energy, while SSF uses the Fourier-based calculation (see [Benchmarking](benchmarking.md) for more details). 
+Norm and energy are conservation properties of the wavefunction. Norm drift and energy drift are then the deviation from the initial norm and energy respectively. CN uses its finite-difference Hamiltonian to calculate energy, while SSF uses the Fourier-based calculation. 
 
 Runtime is measured in a separate propagation process. It includes the time required to advance the wavefunction through all time steps, but excludes solver initialization, diagnostic calculations, file writing, and plotting. In the current implementation, it is one pass only and thus lack statistical rigour. The data is dependent on my computer hardware details.
+
+For more details on how these error values were calculated, please refer to [this Benchmarking document](benchmarking.md) for more details.
 
 ## 3. Results
 
@@ -122,7 +124,7 @@ Meanwhile, temporally CN displayed a near second-order convergence rate between 
 ![HO_N2_TempCon_32000](Figures/HO_N2_TempCon_32000.png)
 <p align="center"><em>Figure 5. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator excited state, n = 2.</em></p>
 
-Temporally, CN displayed perfect agreement with the second-order slope before diverging from it at the last $N$ value. While SSF stayed on a straight line similar to that in the ground state. Tests with larger $N$ will be needed to see if CN actually diverges from the second-order slope.
+Spatially, CN displayed perfect agreement with the second-order slope before diverging from it at the last $N$ value. While SSF stayed on a straight line similar to that in the ground state. Tests with larger $N$ will be needed to see if CN actually diverges from the second-order slope.
 
 ![HO_N2_SpaCon_2e-19](Figures/HO_N2_SpaCon_2e-19.png)
 <p align="center"><em>Figure 6. Spatial convergence of maximum L<sup>2</sup> error for the harmonic oscillator excited state, n = 2.</em></p>
@@ -244,6 +246,25 @@ Data points on a Pareto front represent optimal, non-dominating solutions. This 
 
 It seems clear that aside from the plane wave problem, SSF is the dominating solver when optimizing runtime and $L^2$ error. Interestingly, the Pareto front in other three problems all reached a disminishing return threshold at about 15 second runtime - after that point longer calculation does not relate to lower accuracy. 
 
-In the plane wave problem, the accumulation of error seems to make SSF having increasing %L^2% error the longer the propagation time. Meanwhile CN seems to have less error the longer the propagation time. A longer problem might reveal if CN ever become more accurate than SSF in this problem.
+In the plane wave problem, the accumulation of error seems to make SSF having increasing $L^2$ error the longer the propagation time. Meanwhile CN seems to have less error the longer the propagation time. A longer problem might reveal if CN ever become more accurate than SSF in this problem.
 
 ## 4. Discussion and future work
+
+Following the results presented above, I have noted these future works that would implement my current understanding of the behaviors of these solvers:
+
+- Repeating the benchmark problems in this report with arrays of grid points and time step sizes including larger $N$ and smaller $\Delta t$. Results from these longer tests may reveal whether or not CN's convergence in the Gaussian harmonic and harmonic oscillator problems reach a definite error floor, as well as how is SSF's error in plane wave problem increasing and by how much. In configurations without a CN error floor, it may also reveal a $N$ or $\Delta t$ value after which CN is generally more accurate than SSF.
+- Implement more rigorous runtime measurement. I am considering reporting the runtime as an average of values collected over a number of repeated calculations. At the same time, I need to perform these benchmark problems on a different machines to see if the error-to-runtime Pareto front reaches a disminishing return at the 15-second mark as shown in the previous plots.
+- Study the relation (if there is) between energy or norm drift to the changing of $\Delta t$ or $N$. This will not necessarily involve the calculation of $L^2$ error and therefore problems without an implemented analytical solutions can be studied. They include problems with a barrier, or an infinite square well (Dirichlet boundary). 
+- Harmonic oscilator problem was the best one at illustrating the second-order spatial convergence of CN and the second-order temporal convergence of SSF. I observed that CN stayed on the second-order slope for more data points in the second excited order than in the ground state. Further tests with different energy levels might reveal a relation in this problem.
+
+Overall, the data shows that there is no relation between small norm drift and actual accuracy. CN preserves initial norm and energy well, but is affected by an accumulating phase error. CN displays a temporal error floor in harmonic osscillator problem, and is suspected to have a possible temporal and spatial error floor in gaussian harmonic problem. SSF displays spectral accuracy in the spatial log-log plot in all problems except plane wave. SSF also dominates CN regaring maximum $L^2$ error and run time in most configurations.
+
+## 5. Conclusion
+
+So far, the answer to the question of the best solver remains specific on problem, configuration, and the error quantity involved. In most configurations, CN excels at preserving energy and norm, while SSF excels at providing low wavefunction error and lower run time.
+
+Further studies are needed to establish a setting of $N$ and $\Delta t$ beyond which CN is generally more accurate than SSF. Furthermore, many improvements are in order to improve the subtance of the comparison between these two solvers in this project.
+
+
+
+
