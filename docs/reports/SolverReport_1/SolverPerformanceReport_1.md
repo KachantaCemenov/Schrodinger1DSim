@@ -36,10 +36,10 @@ And the problems used in bothruns are summarized in the table below:
 
 | Problem | Initial wavefunction | Potential | Spatial domain |
 |---|---|---|---|
-| `Gaussian_Harmonic` | Gaussian packet: $x_0=-2\times10^{-9}\,\mathrm{m}$, $\sigma=2.4059056087457926\times10^{-10}\,\mathrm{m}$, $k_0=2\times10^9\,\mathrm{m}^{-1}$ | Harmonic oscillator, $\omega=10^{15}\,\mathrm{rad\,s}^{-1}$ | $[-5\times10^{-9},\,5\times10^{-9}]\,\mathrm{m}$ |
-| `HO_Ground` | Harmonic-oscillator eigenstate: $n=0$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},\,10^{-8}]$ m |
-| `HO_Excited_n2` | Harmonic-oscillator eigenstate: $n=2$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},\,10^{-8}]$ m |
-| `PlaneWave_Free` | Plane wave: $n=4$ | Free particle | $[-10^{-8},\,10^{-8}]$ m |
+| `Gaussian_Harmonic` | Gaussian packet: $x_0=-2\times10^{-9}\ \mathrm{m}$, $\sigma=2.4059056087457926\times10^{-10}\ \mathrm{m}$, $k_0=2\times10^9$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-5\times10^{-9},5\times10^{-9}]\ \mathrm{m}$ |
+| `HO_Ground` | Harmonic-oscillator eigenstate: $n=0$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},10^{-8}] \mathrm{m}$ |
+| `HO_Excited_n2` | Harmonic-oscillator eigenstate: $n=2$, $\omega=10^{15}$ rad/s | Harmonic oscillator, $\omega=10^{15}$ rad/s | $[-10^{-8},10^{-8}] \mathrm{m}$ |
+| `PlaneWave_Free` | Plane wave: $n=4$ | Free particle | $[-10^{-8},10^{-8}] \mathrm{m}$ |
 <p align="center"><em>Table 2. Benchmark problems.</em></p>
 
 ### 2.2 The compared quantities
