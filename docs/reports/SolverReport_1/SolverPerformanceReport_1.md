@@ -93,7 +93,7 @@ Both runs are used to generate the plots. However, the error values of both solv
 
 In this configuration, the maximum error of CN was higher than that of SSF for all time steps. 
 
-When $N$ was fixed at 32000, SSF showed an agreement with the second-order convergence rate through the whole array of $\Delta t$ values. Meanwhile, CN stayed at a small slope for the first five $\Delta t$ values, then started approaching a slope of 2 at the sixth and seventh $\Delta t$ value, $3e-18 (s)$ and $1e-18 (s)$. CN displayed near second-order convergence during the range $3e-18(s), 1e-18(s), 8e-19(s)$ and $4e-19(s)$ - which are the sixth to ninth $\Delta t$ values. Between the ninth and tenth $\Delta t$ values, CN's slope dropped to about 1.5. 
+When $N$ was fixed at 32000, SSF showed an agreement with the second-order convergence rate through the whole array of $\Delta t$ values. Meanwhile, CN stayed at a small slope for the first five $\Delta t$ values, then started approaching a slope of 2 at the sixth and seventh $\Delta t$ value, $3\times10^{-18}\,\mathrm{s}$ and $1\times10^{-18}\,\mathrm{s}$. CN displayed near second-order convergence during the range $3\times10^{-18}\,\mathrm{s}, 1\times10^{-18}\,\mathrm{s}, 8\times10^{-19}\,\mathrm{s}$ and $4\times10^{-19}\,\mathrm{s}$ - which are the sixth to ninth $\Delta t$ values. Between the ninth and tenth $\Delta t$ values, CN's slope dropped to about 1.5. 
 
 This CN behavior may suggest a temporal convergence floor (or a region of disminishing return) similar to the HO ground state problem (to be discussed) or a general diversion from second-order convergence expectation. Further tests with smaller $\Delta t$ are needed to confirm this.
 
@@ -102,7 +102,7 @@ This CN behavior may suggest a temporal convergence floor (or a region of dismin
 <!--These centered captions are in HTML, look up their syntax for the math -->
 <p align="center"><em>Figure 1. Temporal convergence of maximum L<sup>2</sup> error for the Gaussian packet in harmonic potential.</em></p>
 
-When $\Delta t$ was fixed at $2e-19 (s)$, SSF's error changed little accross the tested grid sizes, being a straight line with slop of 0. This suggests that spatial error was already smaller than another contributor to the total error, such as the time-step error.
+When $\Delta t$ was fixed at $2\times10^{-19}\,\mathrm{s}$, SSF's error changed little accross the tested grid sizes, being a straight line with slop of 0. This suggests that spatial error was already smaller than another contributor to the total error, such as the time-step error.
 
 Meanwhile, CN displayed an agreement with second-order convergence rate between $N = 2000$ and $N = 8000$ (the second and fifth $N$ values), before falling off the expected convergence rate. Further tests with larger $N$ may be needed to observe its behavior past $N = 32000$.
 
@@ -111,12 +111,12 @@ Meanwhile, CN displayed an agreement with second-order convergence rate between 
 
 #### 3.2.2 Harmonic oscillator ground state
 
-In this problem, when $N$ was fixed at 32000, SSF also displayed an agreement with second-order convergence rate through the whole array of $\Delta t$ values. CN, interestingly, displayed agreement with the second-order slope for the first two $\Delta t$ values ($8e-17 (s)$ and $4e-17 (s)$) before gradually dropping to a slope of 0 at the last $\Delta t$ value. This behavior suggests a temporal convergence floor for CN in this problem - meaning that the maximum error of CN will not decrease further with smaller $\Delta t$ values - or a region of diminishing return where the decrease in error is very small.
+In this problem, when $N$ was fixed at 32000, SSF also displayed an agreement with second-order convergence rate through the whole array of $\Delta t$ values. CN, interestingly, displayed agreement with the second-order slope for the first two $\Delta t$ values ($8\times10^{-17}\,\mathrm{s}$ and $4\times10^{-17}\,\mathrm{s}$) before gradually dropping to a slope of 0 at the last $\Delta t$ value. This behavior suggests a temporal convergence floor for CN in this problem - meaning that the maximum error of CN will not decrease further with smaller $\Delta t$ values - or a region of diminishing return where the decrease in error is very small.
 
 ![HO_G_TempCon_32000](Figures/HO_G_TempCon_32000.png)
 <p align="center"><em>Figure 3. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator ground state.</em></p>
 
-When $\Delta t$ was fixed at $2e-19 (s)$, SSF once again displayed little change in its error with grid size, staying at slope of 0 for every $N$ value. On the other hand, CN displayed an agreement with the second-order slope for every $N$ value. This behavior may continue to larger $N$ values, depended on future tests.
+When $\Delta t$ was fixed at $2\times10^{-19}\,\mathrm{s}$, SSF once again displayed little change in its error with grid size, staying at slope of 0 for every $N$ value. On the other hand, CN displayed an agreement with the second-order slope for every $N$ value. This behavior may continue to larger $N$ values, depended on future tests.
 
 ![HO_G_SpaCon_2e-19](Figures/HO_G_SpaCon_2e-19.png)
 <p align="center"><em>Figure 4. Spatial convergence of maximum L<sup>2</sup> error for the harmonic oscillator ground state.</em></p>
@@ -125,7 +125,7 @@ When $\Delta t$ was fixed at $2e-19 (s)$, SSF once again displayed little change
 
 SSF convergence behavior in this problem is identical to its behavior in the harmonic oscillator ground state.
 
-Meanwhile, temporally CN displayed a near second-order convergence rate between the first and sixth $\Delta t$ values ($8e-17 (s)$ and $3e-18 (s)$), before dropping to what seems to be a temporal convergence floor, but the slope of 0 was not reached. CN stayed near second-order convergence for longer in this excited state than in the ground state. Further tests with smaller $\Delta t$ will confirm whether or not there is a temporal convergence floor, and tests with different excited states may suggest some behavioral pattern of CN in this problem.
+Meanwhile, temporally CN displayed a near second-order convergence rate between the first and sixth $\Delta t$ values ($8\times10^{-17}\,\mathrm{s}$ and $3\times10^{-18}\,\mathrm{s}$), before dropping to what seems to be a temporal convergence floor, but the slope of 0 was not reached. CN stayed near second-order convergence for longer in this excited state than in the ground state. Further tests with smaller $\Delta t$ will confirm whether or not there is a temporal convergence floor, and tests with different excited states may suggest some behavioral pattern of CN in this problem.
 
 ![HO_N2_TempCon_32000](Figures/HO_N2_TempCon_32000.png)
 <p align="center"><em>Figure 5. Temporal convergence of maximum L<sup>2</sup> error for the harmonic oscillator excited state, n = 2.</em></p>
@@ -143,7 +143,7 @@ Since there was no potential in this problem, it was expected to favor SSF over 
 
 In the subsequent plots, notice that SSF's errors are orders of magnitude smaller than its errors in the previous three problems.
 
-Temporally, SSF's $L^2$ error changed slightly at every successive time step. The increase became significant at the last two $\Delta t$ values ($4e-19(s)$ and $2e-19(s)$), but it still stayed relatively low. Meanwhile CN displayed near second-order convergence for only the first two $\Delta t$ values ($8e-17(s)$ and $4e-17(s)$) before gradually approaching a temporal convergence floor similar to that in the harmonic oscillator problems.
+Temporally, SSF's $L^2$ error changed slightly at every successive time step. The increase became significant at the last two $\Delta t$ values ($4\times10^{-19}\,\mathrm{s}$ and $2\times10^{-19}\,\mathrm{s}$), but it still stayed relatively low. Meanwhile CN displayed near second-order convergence for only the first two $\Delta t$ values ($8\times10^{-17}\,\mathrm{s}$ and $4\times10^{-17}\,\mathrm{s}$) before gradually approaching a temporal convergence floor similar to that in the harmonic oscillator problems.
 
 ![PW_F_TempCon_32000](Figures/PW_F_TempCon_32000.png)
 <p align="center"><em>Figure 7. Temporal convergence of maximum L<sup>2</sup> error for the plane wave in free space.</em></p>
@@ -269,7 +269,7 @@ Overall, the data shows that small norm drift alone does not guarantee an accura
 
 ## 5. Conclusion
 
-I tested two solvers using Split-step Fourier method and Crank-Nicolson methods on four periodic problems using varying grid sizes from $N = 500$ to $N = 32000$ and time step size from $\Delta t = 8e-17$ to $\Delta t = 2e-19$ seconds. The problems use the same spatial domain (same $x_{min}$ and $x_{max}$) and the same final time $T_{final} = 96e-14$ seconds. The runs (tests) have idential settings. Each run contained 70 combinations for each problem, totalling 280 configurations and together they make 560 results. I recorded and compared the maximum norm drift, energy drift, difference from reference solutions ($L^2$ error) and that difference after removing global phase shift (phase-aligned $L^2$ error) in each result.
+I tested two solvers using Split-step Fourier method and Crank-Nicolson methods on four periodic problems using varying grid sizes from $N = 500$ to $N = 32000$ and time step size from $\Delta t = 8\times10^{-17}\,\mathrm{s}$ to $\Delta t = 2\times10^{-19}\,\mathrm{s}$. The problems use the same spatial domain (same $x_{min}$ and $x_{max}$) and the same final time $T_{final} = 9.6\times10^{-14}\,\mathrm{s}$. The runs (tests) have idential settings. Each run contained 70 combinations for each problem, totalling 280 configurations and together they make 560 results. I recorded and compared the maximum norm drift, energy drift, difference from reference solutions ($L^2$ error) and that difference after removing global phase shift (phase-aligned $L^2$ error) in each result.
 
 So far, the answer to the question of the best solver remains specific to the problem, configuration, and the error quantity involved. SSF is generally faster and more accurate in the tested benchmarks. Both are great at preserving norm and energy, with CN slightly better at them in problems with harmonic potential.
 
