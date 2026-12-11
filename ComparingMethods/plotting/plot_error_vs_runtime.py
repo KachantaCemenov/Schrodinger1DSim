@@ -18,7 +18,7 @@ INPUTS = [
     r"D:\Work\Save folder testing\3rd Big run"
 ]
 
-PROBLEM = "HO_Excited_n2" #"PlaneWave_Free" #"HO_Ground" #"Gaussian_Harmonic" 
+PROBLEM =  "PlaneWave_Free" #"HO_Excited_n2" #"PlaneWave_Free" #"HO_Ground" #"Gaussian_Harmonic" 
 QUANTITY = "L2 error"
 STATISTIC = "maximum" #Either "maximum" or "final".
 
