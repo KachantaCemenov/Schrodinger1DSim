@@ -316,13 +316,20 @@ The information was collected on December 11, 2026.
 
 ## Appendix B. Benchmark data
 
-The datasets used in this report are included in the
-[Benchmark runs folder](Benchmark%20runs/).
+The two benchmark datasets used in this report are available
+as a compressed ZIP archive on Google Drive.
 
-| Dataset | Results folder | Configuration and result index |
-|---|---|---|
-| 2nd Big run | [Open folder](Benchmark%20runs/2nd%20Big%20run/) | [run.json](Benchmark%20runs/2nd%20Big%20run/run.json) |
-| 3rd Big run | [Open folder](Benchmark%20runs/3rd%20Big%20run/) | [run.json](Benchmark%20runs/3rd%20Big%20run/run.json) |
+Uploaded to Google Drive on December 11, 2026. [Schrodinger1DSim benchmark results:
+2nd and 3rd Big runs](https://drive.google.com/file/d/1l3KgBwbVhcDytvrH3yAgUoP51M9fc4kK/view?usp=sharing). 
 
-Each run folder contains its configuration manifest and the
-result files for its completed configurations.
+| Dataset | Problems | Completed configurations |
+|---|---:|---:|
+| 2nd Big run | 4 | 280 |
+| 3rd Big run | 4 | 280 |
+
+Each run folder contains its configuration manifest (`run.json`).
+The calculated results (`comparison_data.csv`) and the recorded
+solver runtimes (`runtime_data.txt`) are in each configuration folder.
+
+After extracting the archive, each run folder can be opened
+using the Read Benchmark tab in program Schrodinger1DSim [[6]](#ref-project).
