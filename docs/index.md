@@ -4,6 +4,9 @@ This folder contains more details about the math and implementation behind the s
 
 This page will be updated as more documents are written.
 
+## Reports
+- [First report on Solvers' performance](reports/SolverReport_1/SolverPerformanceReport_1.md) is the first report on performance of SSF and CN. Data compiled on December 11, 2026.
+
 ## The solvers
 
 - [Crank–Nicolson method](solvers/Crank-Nicolson.md) discusses the Crank-Nicolson propagation method.
