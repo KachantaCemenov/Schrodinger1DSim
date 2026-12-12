@@ -9,7 +9,7 @@ The two runs examined in [the first report on solvers' performance](SolverPerfor
 | Item | Infomation |
 |---|---|
 | Computer manufacturer | ASUSTeK COMPUTER INC. |
-| Computer model reported by Windows | Vivobook_ASUSLaptop M3502RA_M3502RA |
+| Computer model | Vivobook_ASUSLaptop M3502RA_M3502RA |
 | Processor | AMD Ryzen 9 6900HX with Radeon Graphics |
 | Physical CPU cores | 8 |
 | Logical processors | 16 |
