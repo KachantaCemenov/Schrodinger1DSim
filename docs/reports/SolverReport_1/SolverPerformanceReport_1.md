@@ -203,7 +203,7 @@ Almost similar behavior was seen in the two solvers' performance in preserving t
 
 With the current four benchmark problems (with two being variants of the same problem), it seems that CN preserves norm and energy better than SSF in the harmonic problems while SSF does that better in free potential. However, I would like to observe their behaviors in more problems - including problems with barriers or the infinite well - before I would endorse a conclusion on the performance here.
 
-It must be noted that in the maximum norm and energy drifts across all problems with both solvers, their actual values are very small, usually on the order of $10^{-17}$ to $10^{-19}$. This raises a serious concern on the usefulness of this comparison, and whether the difference may have come from the numerical implementation or numerical round-offs.
+It must be noted that in the maximum norm and energy drifts across all problems with both solvers, their actual values are very small, varying on the order of $10^{-36}$ to $10^{-21}$ for energy drift, and $10^{-16}$ to $10^{-10}$ for norm drift. This raises a serious concern on the usefulness of this comparison, and whether the difference may have come from the numerical implementation or numerical round-offs.
 
 The relationship between norm or energy drift and the change of $\Delta t$ or $N$ is something I have not, at the time of writing this, investigated yet. More work on graphing their relationship across different problems at different fixed $\Delta t$ or $N$ is needed.
 
