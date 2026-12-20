@@ -1,6 +1,6 @@
 # Documentation
 
-This folder contains more details about the math and implementation behind the solvers in Schrodinger1DSim. The README gives a general overview of the program, while these pages explain how each solver works.
+This folder contains directions to detailed documents about the math and implementation behind the solvers in Schrodinger1DSim. 
 
 This page will be updated as more documents are written.
 
