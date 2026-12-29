@@ -96,3 +96,9 @@ In this tab you specify your problem in the Benchmark run and select a certain $
 And the program will find the fastest solver satisfying your restraint and specified configuration.
 
 The table has a selection for showing qualified or disqualified candidates. The results are printed in words.
+
+## License
+
+Schrodinger1DSim is distributed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Kachanta Cemenov.
