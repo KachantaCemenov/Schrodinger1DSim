@@ -89,6 +89,7 @@
     <Content Include="docs\benchmarking.md" />
     <Content Include="docs\index.md" />
     <Content Include="docs\reports\SolverReport_1\ComputerEnvironment_Appendix.md" />
+    <Content Include="docs\reports\SolverReport_1\EnergyAndNormConservation_Appendix.md" />
     <Content Include="docs\reports\SolverReport_1\SolverPerformanceReport_1.md" />
     <Content Include="docs\solvers\Crank-Nicolson.md" />
     <Content Include="docs\solvers\Split-Step-Fourier.md" />
