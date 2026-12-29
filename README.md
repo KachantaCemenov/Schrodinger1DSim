@@ -4,10 +4,10 @@
 
 This is an introductory document, for more detailed documents about the solver and their tested results, refer to these documents below or at [index.md](docs/index.md).
 
-- [First report on Solvers' performance](reports/SolverReport_1/SolverPerformanceReport_1.md) is the first report on performance of SSF and CN. Data compiled on December 11, 2026.
-- [Crank–Nicolson method](solvers/Crank-Nicolson.md) discusses the Crank-Nicolson propagation method.
-- [Split-Step Fourier method](solvers/Split-Step-Fourier.md) discusses the Slit-Step Fourier propagation method.
-- [Benchmarking](benchmarking.md) discusses valuees used in benchmark comparison.
+- [First report on Solvers' performance](docs/reports/SolverReport_1/SolverPerformanceReport_1.md) is the first report on performance of SSF and CN. Data compiled on December 11, 2026.
+- [Crank–Nicolson method](docs/solvers/Crank-Nicolson.md) discusses the Crank-Nicolson propagation method.
+- [Split-Step Fourier method](docs/solvers/Split-Step-Fourier.md) discusses the Slit-Step Fourier propagation method.
+- [Benchmarking](docs/benchmarking.md) discusses valuees used in benchmark comparison.
 
 
 # Schrodinger1DSim
@@ -96,6 +96,66 @@ In this tab you specify your problem in the Benchmark run and select a certain $
 And the program will find the fastest solver satisfying your restraint and specified configuration.
 
 The table has a selection for showing qualified or disqualified candidates. The results are printed in words.
+
+## Project structure
+
+```text
+Schrodinger1DSim/
+├── Solvers/                         # Numerical solvers
+│   ├── cranknicolson.py             # Crank–Nicolson solver
+│   └── SSFSolver.py                 # Split-Step Fourier solver
+│
+├── ComparingMethods/                # Solver benchmarking and comparison
+│   ├── AnalyticalSolutions.py       # Analytical reference solutions
+│   ├── CompareMethods.py            # Solver comparison
+│   ├── MethodRecommendation.py      # Solver recommendation
+│   ├── ReadData.py                  # Reading benchmark data
+│   ├── RunComparison.py             # Running benchmark comparisons
+│   └── plotting/                     # Data analysis and plotting scripts
+│
+├── DesktopUI/                       # Desktop application
+│   ├── main.py                      # Application entry point
+│   ├── MainWindow.py                # Main application window
+│   ├── Simulation.py                # Simulation tab
+│   ├── Benchmark.py                 # Benchmark tab
+│   ├── BenchmarkResults.py          # Benchmark results
+│   ├── BenchmarkConvergence.py      # Convergence analysis
+│   ├── BenchmarkRecovery.py         # Benchmark recovery
+│   ├── Recommendation.py            # Recommendation logic
+│   ├── RecommendationTab.py         # Recommendation tab
+│   ├── WaveAnimation.py             # Wavefunction animation
+│   ├── WaveFuncParser.py            # Wavefunction expression parser
+│   ├── ConfigStore.py               # Configuration management
+│   ├── DefaultConfig/               # Default simulation and benchmark settings
+│   └── ...                          # Other UI components and utilities
+│
+├── docs/                            # Documentation and reports
+│   ├── index.md                     # Documentation index
+│   ├── benchmarking.md              # Benchmarking methodology
+│   ├── solvers/                     # Mathematical derivations
+│   │   ├── Crank-Nicolson.md
+│   │   └── Split-Step-Fourier.md
+│   └── reports/                     # Reports on Solvers' performance
+│       └── SolverReport_1/
+│           ├── SolverPerformanceReport_1.md
+│           ├── ComputerEnvironment_Appendix.md
+│           ├── EnergyAndNormConservation_Appendix.md
+│           ├── Figures/
+│           └── AppendixC_material/
+│
+├── grid.py                          # Spatial grid construction
+├── potential.py                     # Potential functions
+├── wavefunction.py                  # Wavefunction and physical quantities
+├── TimeSteps.py                     # Time-step validation
+├── CNTest.py                        # Crank–Nicolson testing
+├── SSFTest.py                       # Split-Step Fourier testing
+├── Schrodinger1DSim.pyproj          # Visual Studio Python project
+├── Schrodinger1DSim.slnx            # Visual Studio solution
+├── Schrodinger1DSim.spec            # PyInstaller configuration
+├── requirements.txt                 # Python dependencies
+├── LICENSE                          # MIT License
+└── README.md                        # Project introduction
+```
 
 ## License
 
