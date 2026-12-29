@@ -1,11 +1,12 @@
 # First report on the performance of solvers
 Date: 12/09/2026
+Editted (and added Appendix C): 12/29/2026
 
 ## Abstract
 This report compares the Crank–Nicolson (CN) and Split-Step Fourier (SSF) solvers using results from the two benchmark runs performed with Schrodinger1DSim (name subject to change) v1.0.1.
 Both runs use identical run configurations. There are four benchmark problems with two being variants of the same problem, all tested across same list of N and dt values.
 
-Across the tested cases, SSF was faster in most comparisons and often had a smaller $L^2$ error both raw and phase-aligned. Crank-Nicolson performed more accurately in some scenarios and seemed to be more affected by an accumulating phase error. The behaviors of the two solvers appeared problem-dependent, with Crank-Nicolson having better conservation of norm and energy.
+Across the tested cases, SSF was faster in most comparisons and often had a smaller $L^2$ error both raw and phase-aligned. Crank-Nicolson performed more accurately in some scenarios and seemed to be more affected by an accumulating phase error. The behaviors of the two solvers appeared problem-dependent, with Crank-Nicolson achieving smaller maximum norm and energy drifts in more configurations overall.
 
 ## 1. Introduction
 
@@ -205,7 +206,11 @@ With the current four benchmark problems (with two being variants of the same pr
 
 It must be noted that in the maximum norm and energy drifts across all problems with both solvers, their actual values are very small, varying on the order of $10^{-36}$ to $10^{-21}$ for energy drift, and $10^{-16}$ to $10^{-10}$ for norm drift. This raises a serious concern on the usefulness of this comparison, and whether the difference may have come from the numerical implementation or numerical round-offs.
 
-The relationship between norm or energy drift and the change of $\Delta t$ or $N$ is something I have not, at the time of writing this, investigated yet. More work on graphing their relationship across different problems at different fixed $\Delta t$ or $N$ is needed.
+<!-- The relationship between norm or energy drift and the change of $\Delta t$ or $N$ is something I have not, at the time of writing this, investigated yet. More work on graphing their relationship across different problems at different fixed $\Delta t$ or $N$ is needed. -->
+
+Further investigation into the relationship between maximum norm drift, maximum energy drift, and changes in $\Delta t$ or $N$ is provided in [Appendix C](#appendix-c-energy-and-norm-conservation).
+
+In particular, I observed that SSF's maximum norm drift appeared approximately inversely proportional to $\Delta t$ in the harmonic problems. Meanwhile, its maximum energy drift decreased approximately as $\Delta t^2$ in `Gaussian_Harmonic` and as $\Delta t^4$ in the harmonic oscillator eigenstate problems over part of the tested range. CN's maximum energy drift generally increased with $N$.
 
 ### 3.4 Runtime
 
@@ -262,14 +267,23 @@ Following the results presented above, I have noted these future works that woul
 - Improvement on the numerical comparing method. The error values in this report were strictly compared, leaving no room for possible floating points effects. Importantly, this will improve the comparison of maximum norm and energy drifts between the two solvers, since the values involved in those comparisons are very small. 
 - Repeating the benchmark problems in this report with arrays of grid points and time step sizes including larger $N$ and smaller $\Delta t$. Results from these longer tests may reveal whether or not CN's convergence in the Gaussian harmonic and harmonic oscillator problems actually reaches an error floor, as well as how SSF's error in plane wave problem is increasing and by how much. In configurations without a CN error floor, it may also reveal whether CN would become more accurate than SSF at certain $N$ or $\Delta t$.
 - Implement more rigorous runtime measurement. I am considering reporting the runtime as an average of values collected over a number of repeated calculations. 
-- Study the relation (if there is) between energy or norm drift and changes in $\Delta t$ or $N$. This will not necessarily involve the calculation of $L^2$ error and therefore problems without an implemented analytical solution can be studied. They include problems with a barrier, or an infinite square well (Dirichlet boundary). In case of Dirichlet boundary, the study will be CN-only, due to limitation of the current SSF implementation [[7]](#ref-cn-doc)[[8]](#ref-ssf-doc). 
+<!-- Study the relation (if there is) between energy or norm drift and changes in $\Delta t$ or $N$. This will not necessarily involve the calculation of $L^2$ error and therefore problems without an implemented analytical solution can be studied. They include problems with a barrier, or an infinite square well (Dirichlet boundary). In case of Dirichlet boundary, the study will be CN-only, due to limitation of the current SSF implementation [[7]](#ref-cn-doc)[[8]](#ref-ssf-doc). -->
+- Further investigate the relationships observed in
+  [Appendix C](#appendix-c-energy-and-norm-conservation)
+  and determine their possible causes. This will not necessarily
+  involve the calculation of $L^2$ error and therefore problems
+  without an implemented analytical solution can be studied.
+  They include problems with a barrier, or an infinite square well
+  (Dirichlet boundary). In the case of Dirichlet boundaries, the
+  study will be CN-only, due to limitations of the current SSF
+  implementation [[7]](#ref-cn-doc)[[8]](#ref-ssf-doc).
 - The Harmonic oscilator eigenstate problems were the best one at illustrating the second-order spatial convergence of CN and the second-order temporal convergence of SSF. I observed that CN stayed on the second-order slope for more data points in the second excited state than in the ground state. Further tests with different energy levels might reveal a relation in this problem.
 
 Overall, the data shows that small norm drift alone does not guarantee an accurate wavefunction. CN preserves initial norm and energy well, but is affected by an accumulating phase error. CN displays a temporal error floor in harmonic oscillator problem, and is suspected to have a possible temporal and spatial error floor in the Gaussian harmonic problem. CN displays a region of diminishing return at smaller $\Delta t$ for harmonic oscillator problem, and is suspected to display it at both smaller $\Delta t$ and larger $N$ in the Gaussian harmonic problem. Improvements will have to be made before concluding that it does approach a temporal or spatial error floor. SSF's error was unaffected by change in grid size in all problems except plane wave. SSF also dominates CN regarding maximum $L^2$ error and run time in most configurations.
 
 ## 5. Conclusion
 
-I tested two solvers using Split-step Fourier method and Crank-Nicolson methods on four periodic problems using varying grid sizes from $N = 500$ to $N = 32000$ and time step size from $\Delta t = 8\times10^{-17}\,\mathrm{s}$ to $\Delta t = 2\times10^{-19}\,\mathrm{s}$. The problems use the same spatial domain (same $x_{min}$ and $x_{max}$) and the same final time $T_{final} = 9.6\times10^{-14}\,\mathrm{s}$. The runs (tests) have idential settings. Each run contained 70 combinations for each problem, totalling 280 configurations and together they make 560 results. I recorded and compared the maximum norm drift, energy drift, difference from reference solutions ($L^2$ error) and that difference after removing global phase shift (phase-aligned $L^2$ error) in each result.
+I tested two solvers using Split-step Fourier method and Crank-Nicolson methods on four periodic problems using varying grid sizes from $N = 500$ to $N = 32000$ and time step size from $\Delta t = 8\times10^{-17}\,\mathrm{s}$ to $\Delta t = 2\times10^{-19}\,\mathrm{s}$. Each problem uses the same spatial domain across both runs, and the same final time $T_{final} = 9.6\times10^{-14}\,\mathrm{s}$. The runs (tests) have identical settings. Each run contained 70 combinations for each problem, totalling 280 configurations and together they make 560 results. I recorded and compared the maximum norm drift, energy drift, difference from reference solutions ($L^2$ error) and that difference after removing global phase shift (phase-aligned $L^2$ error) in each result.
 
 So far, the answer to the question of the best solver remains specific to the problem, configuration, and the error quantity involved. SSF is generally faster and more accurate in the tested benchmarks. Both are great at preserving norm and energy, with CN slightly better at them in problems with harmonic potential.
 
@@ -333,3 +347,13 @@ solver runtimes (`runtime_data.txt`) are in each configuration folder.
 
 After extracting the archive, each run folder can be opened
 using the Read Benchmark tab in program Schrodinger1DSim [[6]](#ref-project).
+
+## Appendix C. Energy and norm conservation
+
+Further investigation into the relationship between maximum norm drift,
+maximum energy drift, time-step size $\Delta t$, and number of grid
+points $N$ is provided in the document
+[Energy and norm conservation](EnergyAndNormConservation_Appendix.md).
+
+The investigation uses the same benchmark datasets provided in
+[Appendix B](#appendix-b-benchmark-data).

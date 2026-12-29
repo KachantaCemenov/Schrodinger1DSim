@@ -1,7 +1,16 @@
-# Schrodinger1DSim
+# Directions
 
 <!-- CTRL + E then CTRL + W to wrap words -->
-This is an introductory document, for more detailed documents about the solver and their tested results, refer from [index.md](docs/index.md).
+
+This is an introductory document, for more detailed documents about the solver and their tested results, refer to these documents below or at [index.md](docs/index.md).
+
+- [First report on Solvers' performance](reports/SolverReport_1/SolverPerformanceReport_1.md) is the first report on performance of SSF and CN. Data compiled on December 11, 2026.
+- [Crank–Nicolson method](solvers/Crank-Nicolson.md) discusses the Crank-Nicolson propagation method.
+- [Split-Step Fourier method](solvers/Split-Step-Fourier.md) discusses the Slit-Step Fourier propagation method.
+- [Benchmarking](benchmarking.md) discusses valuees used in benchmark comparison.
+
+
+# Schrodinger1DSim
 
 This application propagates your one dimension wave function to the next time step by solving the time-dependent Schrodinger equation. 
 Shape of the results of the wave function at subsequent time step is joined into an animation after the calculation to demonstrate how this result change.
