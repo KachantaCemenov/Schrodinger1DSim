@@ -31,6 +31,7 @@
     <Compile Include="ComparingMethods\plotting\benchmark_data.py" />
     <Compile Include="ComparingMethods\plotting\benchmark_summary.py" />
     <Compile Include="ComparingMethods\plotting\count_error_wins.py" />
+    <Compile Include="ComparingMethods\plotting\plot_conservation_appendix.py" />
     <Compile Include="ComparingMethods\plotting\plot_energy_drift.py" />
     <Compile Include="ComparingMethods\plotting\plot_error_vs_runtime.py" />
     <Compile Include="ComparingMethods\plotting\plot_phase_comparison.py" />
@@ -65,6 +66,7 @@
     <Compile Include="Solvers\cranknicolson.py" />
     <Compile Include="Solvers\SSFSolver.py" />
     <Compile Include="SSFTest.py" />
+    <Compile Include="TimeSteps.py" />
     <Compile Include="wavefunction.py" />
     <Compile Include="grid.py" />
   </ItemGroup>
